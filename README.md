@@ -1,31 +1,73 @@
-# Account Switcher experimental — Endcord Android
+# Multi-Client Account Switcher
 
-**Status:** pacote com formato de plugin Vendetta/Revenge, **nao testado no Discord 356.11 / Endcord ab2302f**.
-Nao e um link instalavel pronto: so passa a ser instalavel apos publicacao em hospedagem HTTPS.
+**Unlock Discord's built-in mobile account switcher in compatible modded clients.**
 
-## Instalar pelo botao + no Endcord (GitHub Pages pelo celular)
+An experimental plugin for Discord mobile clients that support the Vendetta/Revenge plugin API. It attempts to expose Discord's **Switch Accounts** and **Manage Accounts** interface without adding a separate login system.
 
-1. Acesse github.com, entre na sua conta e crie um repositorio PUBLICO, por exemplo `endcord-account-switcher`.
-2. Abra o repositorio e envie os arquivos `index.js`, `manifest.json` e `LICENSE` deste ZIP para a **raiz** do repositorio (Add file > Upload files > Commit changes). Pode fazer no navegador em modo desktop se nao enxergar a opcao.
-3. Em Settings > Pages, escolha **Deploy from a branch**, branch `main`, folder `/ (root)` e salve. Aguarde a publicacao do GitHub Pages.
-4. Abra no navegador: `https://SEU_USUARIO.github.io/endcord-account-switcher/manifest.json` e confira se aparece o JSON.
-5. Em Endcord > Plugins > botao **+**, cole **a URL da PASTA**, sem `manifest.json`: `https://SEU_USUARIO.github.io/endcord-account-switcher/`
-6. Instale, habilite e feche/reabra o menu de conta. Se o Discord ainda tiver a interface interna, ela podera aparecer.
+> [!IMPORTANT]
+> This is a **community-made, unofficial plugin**. Compatibility depends on the Discord build and client version. It cannot restore a feature that Discord has entirely removed.
 
-**Nao cole um link do GitHub `blob/...` nem um link terminando em `manifest.json/` no campo de instalacao.**
+## Compatibility
 
-## Como funciona
+The following clients have been **reported working by the project tester**:
 
-O script usa a API `vendetta.metro` e o `vendetta.patcher` do Endcord. Ele procura `getCanUseMultiAccountMobile`, tenta alterar seu resultado para `true` e libera a propriedade `canUseMultiAccountNotifications` de `MultiAccountStore` quando presente.
+| Client | Status |
+| --- | --- |
+| **Endcord** | ✅ Reported working |
+| **Shiggycord** | ✅ Reported working |
+| **Bunny** | ✅ Reported working |
+| **Revenge** | ✅ Reported working |
+| **Cloudcord** | ✅ Reported working |
 
-Ao desativar, desfaz o patch e restaura as propriedades modificadas. O plugin nao implementa um gerenciador separado nem processa login/tokens.
+These are user-reported results, **not automated compatibility tests**. Other builds or updates may behave differently. The plugin was originally developed and tested around **Discord mobile 356.11**; ongoing support for newer versions is not guaranteed.
 
-Se `getCanUseMultiAccountMobile` ou o menu de contas tiver sido removido do Discord 356.11, esse plugin nao pode recupera-lo. Em caso de erro, desative-o nas configuracoes. O funcionamento no dispositivo real precisa ser testado.
+## Install
 
-## Seguranca e licenca
+The plugin is hosted on GitHub Pages and is intended to be installed using the client's **Add Plugin (+)** option.
 
-- Nao faz requisicoes de rede, nao copia/salva tokens e nao pede senha.
-- Plugins comunitarios sao executados com acesso elevado no cliente; revise o codigo antes de instalar.
-- Adaptacao independente inspirada no `account-switcher.ts` de Easy Experiments por cocobo1, projeto Valenced, GPL-3.0.
-- Original: https://github.com/Valenced/valenced-community-plugins/blob/main/plugins/easy-experiments/js/experiments/account-switcher.ts
-- Endcord mobile: https://github.com/Endcord/endcord-mobile/blob/next/docs/PLUGINS.md
+**Plugin URL:**
+
+```text
+https://theusdev-pixel.github.io/endcord-account-switcher/
+```
+
+1. Open your Discord mod client's **Plugins** settings.
+2. Tap **+ / Add Plugin** (the label may vary).
+3. Paste the URL above. Use the directory URL, **not** a GitHub `blob/` link or a URL ending in `manifest.json/`.
+4. Install and enable the plugin.
+5. Reopen the account/status menu. Look for **Switch Accounts** / **Manage Accounts**.
+
+The published manifest can be inspected at:
+
+`https://theusdev-pixel.github.io/endcord-account-switcher/manifest.json`
+
+If installation fails, confirm the manifest is accessible, that your client supports external Vendetta-style plugins, and that your Discord build still includes the native multi-account UI.
+
+## How it works
+
+The plugin uses the shared **Vendetta-style** `metro` and `patcher` APIs to look up the Discord internal function `getCanUseMultiAccountMobile` and attempts to make it return `true`. Where present, it also enables `MultiAccountStore.canUseMultiAccountNotifications`.
+
+- It **does not** implement a separate login or account storage system.
+- It **does not** request or save passwords or authentication tokens.
+- It **does not** make network requests itself.
+- Disabling the plugin attempts to undo its patches and restore modified properties.
+
+If Discord changes or removes the underlying functions, the switcher may stop appearing. Disable the plugin if it causes issues.
+
+## Credits and original work
+
+**Special thanks to [cocobo1 / C0C0B01](https://github.com/C0C0B01)** for the original account-switcher unlock approach in **Easy Experiments** for Valenced.
+
+- **Original source:** [Valenced Easy Experiments — account-switcher.ts](https://github.com/Valenced/valenced-community-plugins/blob/main/plugins/easy-experiments/js/experiments/account-switcher.ts)
+- **Upstream project:** [Valenced Community Plugins](https://github.com/Valenced/valenced-community-plugins)
+- **Multi-client adaptation and repository:** [theusdev-pixel](https://github.com/theusdev-pixel)
+
+This is an **independent adaptation**, not an official cocobo1, Valenced, Endcord, Bunny, Revenge, Shiggycord, or Cloudcord release.
+
+## Safety
+
+Community plugins can have elevated access inside Discord. **Review source code before installing**, and never give any plugin or third party your Discord authentication token.
+
+## License
+
+Distributed under the **GNU General Public License v3.0**, consistent with the upstream project. See [LICENSE](LICENSE) for the license text and the original source links above for attribution.
