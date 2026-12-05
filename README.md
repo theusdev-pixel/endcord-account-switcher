@@ -1,0 +1,1 @@
+# endcord-account-switcher
