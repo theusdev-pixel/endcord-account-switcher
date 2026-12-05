@@ -1,0 +1,14 @@
+{
+  "name": "Account Switcher Experimental (Endcord)",
+  "description": "Tenta habilitar a interface nativa de multiplas contas no Discord Android. Nao le tokens nem senhas. Experimental; pode nao funcionar no Discord 356.11.",
+  "authors": [
+    {
+      "name": "Adaptacao independente (base: cocobo1)"
+    }
+  ],
+  "main": "index.js",
+  "hash": "c5dbb79820cea9c6c087b02e73f6dcd8bec27d58ca46a7407133b5737cf6300e",
+  "vendetta": {
+    "icon": "ic_settings"
+  }
+}
